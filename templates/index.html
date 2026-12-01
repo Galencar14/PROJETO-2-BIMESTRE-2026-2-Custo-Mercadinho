@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compra Certa - Lote econômico</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Compra Certa</h1>
+    <p>Quanto pedir de cada vez para gastar o mínimo com pedidos e estoque.</p>
+    <button id="carregar" type="button">Carregar dados do mercadinho</button>
+  </header>
+  <main>
+    <p id="erro" role="alert"></p>
+
+    <section id="mercadinho" hidden>
+      <h2>Mercadinho: visão geral</h2>
+      <p>Clique em um produto para ver a análise completa.</p>
+      <div id="produtos" class="chips"></div>
+      <h3>Economia anual por produto (R$)</h3>
+      <div class="grafico alto"><canvas id="g-geral"></canvas></div>
+    </section>
+
+    <section>
+      <h2>Dados do produto</h2>
+      <form id="formulario" novalidate>
+        <label>Produto <input name="produto" placeholder="Café 500 g"></label>
+        <label>Demanda anual (unidades) <input name="demanda_anual" inputmode="decimal"></label>
+        <label>Custo por pedido (R$) <input name="custo_pedido" inputmode="decimal"></label>
+        <label>Guardar 1 unidade por 1 ano (R$) <input name="custo_estoque" inputmode="decimal"></label>
+        <label>Capacidade (opcional) <input name="capacidade" inputmode="decimal"></label>
+        <label>Compra atual por pedido (opcional) <input name="compra_atual" inputmode="decimal"></label>
+        <button type="submit">Calcular e salvar</button>
+      </form>
+    </section>
+
+    <div id="resultado" hidden>
+      <section>
+        <h2 id="titulo"></h2>
+        <div class="cartoes">
+          <div class="cartao destaque"><span>Peça por vez</span><strong id="c-q"></strong></div>
+          <div class="cartao"><span>Custo anual</span><strong id="c-custo"></strong></div>
+          <div class="cartao"><span>Pedidos por ano</span><strong id="c-pedidos"></strong></div>
+          <div class="cartao"><span>Economia por ano</span><strong id="c-economia"></strong></div>
+        </div>
+        <p id="observacao"></p>
+      </section>
+
+      <section>
+        <div class="topo">
+          <h2>Curva de custo</h2>
+          <div class="chips">
+            <button type="button" data-tipo="line" class="ativo">Linhas</button>
+            <button type="button" data-tipo="bar">Barras empilhadas</button>
+          </div>
+        </div>
+        <div class="grafico alto"><canvas id="g-curva"></canvas></div>
+        <label>Teste outro tamanho de pedido: <input type="range" id="controle" step="1"></label>
+        <p id="teste" aria-live="polite"></p>
+        <div class="chips">
+          <button type="button" id="fixar">Fixar este cenário</button>
+          <button type="button" id="limpar">Limpar cenário fixado</button>
+        </div>
+        <p>Dica: fixe o cenário, mude um dado (por exemplo, o custo por pedido), calcule e compare as curvas.</p>
+      </section>
+
+      <div class="dupla">
+        <section><h2>Composição do custo ótimo</h2><div class="grafico"><canvas id="g-rosca"></canvas></div></section>
+        <section><h2>Hoje x recomendado</h2><div class="grafico"><canvas id="g-compara"></canvas></div></section>
+      </div>
+
+      <section>
+        <h2>Estoque ao longo de 90 dias</h2>
+        <p>Simulação com demanda constante: o estoque desce até zero e é reposto.</p>
+        <div class="grafico"><canvas id="g-estoque"></canvas></div>
+      </section>
+
+      <section><h2>Como a solução foi escolhida</h2><ol id="passos"></ol></section>
+
+      <section>
+        <h2>Sensibilidade</h2>
+        <h3>Se pedir mais ou menos que o recomendado</h3>
+        <div class="rolagem"><table><thead><tr><th>Variação</th><th>Unidades</th><th>Custo anual</th><th>Diferença</th></tr></thead>
+          <tbody id="sens-pedido"></tbody></table></div>
+        <h3>Se um dado estiver 20% errado (ponto crítico, sem considerar a capacidade)</h3>
+        <div class="rolagem"><table><thead><tr><th>Dado</th><th>20% menor</th><th>20% maior</th></tr></thead>
+          <tbody id="sens-dados"></tbody></table></div>
+      </section>
+    </div>
+
+    <section>
+      <h2>Histórico</h2>
+      <p><a href="/api/exportar">Exportar CSV</a></p>
+      <label>Importar CSV <input type="file" id="arquivo" accept=".csv"></label>
+      <p id="aviso" role="status"></p>
+      <div class="rolagem">
+        <table><thead><tr><th>Produto</th><th>Pedir</th><th>Custo anual</th><th>Data</th><th></th></tr></thead>
+          <tbody id="historico"></tbody></table>
+      </div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='chart.umd.js') }}"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

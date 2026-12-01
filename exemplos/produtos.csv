@@ -1,0 +1,3 @@
+produto;demanda_anual;custo_pedido;custo_estoque;capacidade;compra_atual
+Café 500 g (S e H supostos);590,4;8;2;;30
+Café 500 g com prateleira pequena (suposto);590,4;8;2;40;30

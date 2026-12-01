@@ -1,0 +1,11 @@
+﻿produto;demanda_anual;custo_pedido;custo_estoque;capacidade;compra_atual
+Coca-Cola 1 L;1152;0,7368;0,8651;;72
+Café 100 g;780;1,2342;3,19;15;15
+Farinha 1 kg;600;3,6841;0,825;;100
+Arroz 1 kg;1560;1,2342;1,2375;30;30
+sabão em pó;780;1,2342;0,4813;15;15
+Biscoito recheado;2100;1,2342;0,3438;;100
+Cigarro;1800;7,3682;2,9464;;70
+Cachaça;288;1,2342;0,4354;;48
+Água mineral 20L;4164;3,6841;1,0312;60;40
+carvão;1200;3,6841;0,6188;100;100
